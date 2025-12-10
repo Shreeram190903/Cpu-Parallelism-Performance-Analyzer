@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Parallelism Performance Analyzer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ CPU Parallelism Performance Analyzer</h1>
+            <p class="tagline">Benchmark PyTorch training with and without multi-threading</p>
+        </div>
+        
+        <div class="card">
+            <h2>Configuration</h2>
+            <form id="trainingForm">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="model">Model</label>
+                        <select id="model" name="model">
+                            <option value="mlp">MLP (Small)</option>
+                            <option value="cnn">Large CNN</option>
+                            <option value="resnet">ResNet (Large)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="epochs">Epochs</label>
+                        <input type="number" id="epochs" name="epochs" value="1" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="batch_size">Batch Size</label>
+                        <input type="number" id="batch_size" name="batch_size" value="256" min="8" max="512">
+                        <p class="form-hint">256+ recommended for threading benefits</p>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">▶ Run Training</button>
+            </form>
+        </div>
+
+        <div id="loadingSection" class="card" style="display: none;">
+            <h2>Training in Progress</h2>
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Training is running... Check terminal for detailed progress.</p>
+            </div>
+        </div>
+
+        <div id="resultsSection" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/form-handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/results-renderer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

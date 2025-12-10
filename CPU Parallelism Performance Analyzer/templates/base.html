@@ -1,0 +1,21 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Parallel Deep Learning Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Parallel Architecture Project</h1>
+        <h2>Deep Learning with and without Threading</h2>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>Built with Flask &amp; PyTorch</p>
+    </footer>
+</body>
+</html>
